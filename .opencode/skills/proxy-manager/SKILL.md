@@ -65,6 +65,15 @@ Usage: show_proxy.sh
 | `unset_proxy.sh` | Disable proxy configuration |
 | `show_proxy.sh` | Display current proxy status |
 
+## Important
+
+After running any proxy script, ALWAYS verify the current session has the correct proxy state:
+
+- After `set_proxy.sh`: Run `source ~/.bashrc` or manually export proxy vars
+- After `unset_proxy.sh`: Run `unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY`
+
+Verify with: `echo "http_proxy=$http_proxy https_proxy=$https_proxy"`
+
 ## Notes
 
 - Docker requires service restart after config change: `sudo systemctl restart docker`
